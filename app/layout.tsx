@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -33,16 +34,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const h = await headers();
+  const isAdmin = h.get("x-admin-route") === "1";
+
   return (
     <html lang="pl" className={`${playfair.variable} ${sourceSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
-        <JsonLd />
-        <Header />
+        {!isAdmin && <JsonLd />}
+        {!isAdmin && <Header />}
         <main className="flex-1">{children}</main>
-        <Footer />
+        {!isAdmin && <Footer />}
       </body>
     </html>
   );
