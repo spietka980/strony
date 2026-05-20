@@ -43,7 +43,7 @@ git push -u origin main
 | Nazwa | Wartość |
 |--------|---------|
 | `DATABASE_URL` | connection string z Neon (ten sam co wyżej) |
-| `NEXT_PUBLIC_APP_URL` | Pełny URL ze **schematem**: `https://bellanotte.com.pl` (nie sam tekst `bellanotte.com.pl` — bez `https://` przeglądarka zbuduje zły adres przy przekierowaniach). Pisownia: **`bell`**, nie `ball`. Po zmianie → Redeploy. |
+| `NEXT_PUBLIC_APP_URL` | **Tylko** adres, np. `https://bellanotte.com.pl` — **bez** prefiksu `NEXT_PUBLIC_APP_URL=…` (nie wklejaj całej linii z pliku `.env`). Bez `https://` też źle. Pisownia: **`bell`**, nie `ball`. Po zmianie → Redeploy. |
 | `P24_MOCK` | `true` |
 | `RESEND_API_KEY` | twój klucz Resend |
 | `RESTAURANT_EMAIL` | `spietka7070@gmail.com` |
