@@ -43,7 +43,7 @@ git push -u origin main
 | Nazwa | Wartość |
 |--------|---------|
 | `DATABASE_URL` | connection string z Neon (ten sam co wyżej) |
-| `NEXT_PUBLIC_APP_URL` | `https://TWOJ-PROJEKT.vercel.app` (uzupełnisz po 1. deployu) |
+| `NEXT_PUBLIC_APP_URL` | Pełny URL ze **schematem**: `https://bellanotte.com.pl` (nie sam tekst `bellanotte.com.pl` — bez `https://` przeglądarka zbuduje zły adres przy przekierowaniach). Pisownia: **`bell`**, nie `ball`. Po zmianie → Redeploy. |
 | `P24_MOCK` | `true` |
 | `RESEND_API_KEY` | twój klucz Resend |
 | `RESTAURANT_EMAIL` | `spietka7070@gmail.com` |
@@ -63,6 +63,23 @@ git push -u origin main
 - Strona główna, menu, zdjęcia  
 - Zamówienie testowe (`P24_MOCK=true`)  
 - E-mail po zamówieniu (na darmowym Resend klient = ten sam Gmail co konto)
+
+## Błąd „Application error” na Vercel
+
+Najczęściej **brak `DATABASE_URL`** lub **pusta baza** (nie było `db push` + `seed` na Neon).
+
+1. Vercel → Project → **Settings** → **Environment Variables** → dodaj `DATABASE_URL` (cały URL z Neon, z `?sslmode=require`)
+2. Lokalnie:
+   ```powershell
+   $env:DATABASE_URL="postgresql://..."
+   npx prisma db push
+   npm run db:seed
+   ```
+3. Ustaw też: `RESEND_API_KEY`, `RESTAURANT_EMAIL`, `RESEND_FROM`, `P24_MOCK=true`, `NEXT_PUBLIC_APP_URL=https://twoj-projekt.vercel.app`
+4. **Deployments** → **Redeploy**
+5. Logi: Vercel → **Logs** / **Functions** — szukaj `Prisma` lub `DATABASE_URL`
+
+W Neon używaj connection stringa z **pooled** (`-pooler` w hoście) — lepiej działa z Vercel.
 
 ## Uwagi portfolio
 

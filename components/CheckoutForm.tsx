@@ -9,6 +9,7 @@ import {
   deliveryConfig,
   isPostalCodeAllowed,
 } from "@/lib/config";
+import { resolvePaymentRedirectHref } from "@/lib/payment-redirect";
 
 export function CheckoutForm() {
   const router = useRouter();
@@ -69,7 +70,7 @@ export function CheckoutForm() {
       if (!res.ok) throw new Error(data.error ?? "Błąd zamówienia");
       if (data.redirectUrl) {
         clear();
-        window.location.href = data.redirectUrl;
+        window.location.href = resolvePaymentRedirectHref(data.redirectUrl);
       } else {
         router.push("/koszyk");
       }

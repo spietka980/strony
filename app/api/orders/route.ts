@@ -3,6 +3,7 @@ import { createOrderSchema, createOrderFromPayload } from "@/lib/orders";
 import { registerTransaction } from "@/lib/p24";
 import { db } from "@/lib/db";
 import { restaurant } from "@/lib/content";
+import { getPublicOrigin } from "@/lib/request-origin";
 
 export async function POST(request: Request) {
   try {
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
 
     const order = await createOrderFromPayload(parsed.data);
     const sessionId = order.p24SessionId!;
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const appUrl = getPublicOrigin(request);
 
     const { redirectUrl } = await registerTransaction({
       sessionId,

@@ -60,10 +60,11 @@ export async function registerTransaction(input: {
   statusUrl: string;
 }): Promise<RegisterTransactionResult> {
   if (process.env.P24_MOCK === "true") {
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    // Względny URL — przeglądarka zostaje na tym samym hoście co strona kasy
+    // (unikamy literówek w NEXT_PUBLIC_APP_URL i różnic host / nagłówków).
     return {
       token: "mock",
-      redirectUrl: `${appUrl}/api/payments/mock?sessionId=${encodeURIComponent(input.sessionId)}`,
+      redirectUrl: `/api/payments/mock?sessionId=${encodeURIComponent(input.sessionId)}`,
     };
   }
 

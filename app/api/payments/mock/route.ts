@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendOrderNotification } from "@/lib/email";
+import { getPublicOrigin } from "@/lib/request-origin";
 
 export async function GET(request: Request) {
   const sessionId = new URL(request.url).searchParams.get("sessionId");
+  const origin = getPublicOrigin(request);
+
   if (!sessionId) {
-    return NextResponse.redirect(new URL("/menu", request.url));
+    return NextResponse.redirect(`${origin}/menu`);
   }
 
   const order = await db.order.findFirst({
@@ -14,7 +17,7 @@ export async function GET(request: Request) {
   });
 
   if (!order) {
-    return NextResponse.redirect(new URL("/menu", request.url));
+    return NextResponse.redirect(`${origin}/menu`);
   }
 
   if (order.status !== "paid") {
@@ -47,6 +50,5 @@ export async function GET(request: Request) {
     }
   }
 
-  const base = process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
-  return NextResponse.redirect(`${base}/dziekujemy/${order.id}`);
+  return NextResponse.redirect(`${origin}/dziekujemy/${order.id}`);
 }
